@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>HTTP Monitor</title><link rel="stylesheet" href="style.css"><script defer src="config.js"></script><script defer src="app.js"></script></head>
+<body><header><h1>HTTP Monitor</h1><button id="logout" hidden>Log out</button></header><main>
+<p id="message" role="status" aria-live="polite"></p>
+<section id="auth"><h2>Account</h2><div class="grid">
+<form id="register"><h3>Register</h3><label>Username<input name="username" required minlength="3" maxlength="32" pattern="[a-zA-Z0-9_]+" autocomplete="username"></label><label>Password<input name="password" type="password" required minlength="8" maxlength="64" autocomplete="new-password"></label><button>Register</button></form>
+<form id="login"><h3>Log in</h3><label>Username<input name="username" required minlength="3" maxlength="32" pattern="[a-zA-Z0-9_]+" autocomplete="username"></label><label>Password<input name="password" type="password" required minlength="8" maxlength="64" autocomplete="current-password"></label><button>Log in</button></form></div></section>
+<section id="dashboard" hidden><h2>Monitoring dashboard</h2><form id="add"><h3>Register a URL</h3><label>URL<input name="url" type="url" required maxlength="2048" placeholder="https://example.com"></label><div class="grid"><label>Interval (seconds)<input name="interval_seconds" type="number" min="30" max="300" step="1" value="30" required></label><label>Failure threshold<input name="failure_threshold" type="number" min="0" max="100" step="1" value="3" required></label></div><button>Add URL</button></form>
+<section><div class="heading"><h3>Registered URLs</h3><button id="refresh">Refresh</button></div><div id="urls"></div><p id="count"></p></section>
+<section><h3>Monitoring details</h3><label>Choose URL<select id="selected"></select></label><form id="statistics"><label>Date (UTC)<input id="date" type="date" required></label><button>Get daily statistics</button></form><div id="stats" aria-live="polite"></div><h3>Alerts</h3><button id="alertsRefresh">Refresh alerts</button><div id="alerts" aria-live="polite"></div></section></section>
+</main></body></html>
